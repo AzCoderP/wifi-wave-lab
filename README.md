@@ -44,6 +44,7 @@ Portfolio + Fiverr demo + gələcək mesh/AI network məhsullarına yol.
 ## Tez start
 
 ```bash
+git clone https://github.com/AzCoderP/wifi-wave-lab.git
 cd wifi-wave-lab
 python -m venv .venv
 
