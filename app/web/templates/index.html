@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WiFi Wave Lab — by Polad</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="orb"></div>
+  <header>
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <h1>WiFi Wave Lab</h1>
+        <p>Etik ev Wi‑Fi təhsili · band məsləhəti · self-check · AI köməkçi</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">v{{ version }}</span>
+      <span class="pill {% if ai_ready %}ok{% endif %}">
+        {% if ai_ready %}AI ON{% else %}FAQ mode{% endif %}
+      </span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card span-2">
+      <h2>📡 Dalğa zolaqları (bands)</h2>
+      <div class="band-grid">
+        {% for b in bands %}
+        <article class="band">
+          <h3>{{ b.name }}</h3>
+          <p><strong>Məsafə:</strong> {{ b.range_hint }}</p>
+          <p><strong>Sürət:</strong> {{ b.speed_hint }}</p>
+          <p><strong>Tıxac:</strong> {{ b.congestion }}</p>
+          <p class="muted">{{ b.channels_note }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🏠 Ev profili → məsləhət</h2>
+      <form id="adviceForm" class="form">
+        <label>Otaq sayı <input type="number" name="rooms" value="3" min="1" max="30" /></label>
+        <label>Mərtəbə <input type="number" name="floors" value="1" min="1" max="10" /></label>
+        <label>Cihaz sayı <input type="number" name="device_count" value="12" min="1" max="200" /></label>
+        <label>Əsas istifadə
+          <select name="main_use">
+            <option value="mixed">Qarışıq</option>
+            <option value="streaming">Streaming</option>
+            <option value="gaming">Gaming</option>
+            <option value="work">Work</option>
+            <option value="iot">IoT</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="thick_walls" /> Qalın divar / beton</label>
+        <label class="check"><input type="checkbox" name="apartment_dense" checked /> Sıx mənzil (qonşular çox)</label>
+        <label class="check"><input type="checkbox" name="has_wifi6e_devices" /> 6E/7 cihazım var</label>
+        <button type="submit" class="btn">Məsləhət al</button>
+      </form>
+      <pre id="adviceOut" class="out">Profili doldurub məsləhət al…</pre>
+    </section>
+
+    <section class="card">
+      <h2>🩺 Lokal self-check</h2>
+      <p class="muted">Yalnız bu kompüterin internet yolu (ping/DNS). Qonşu Wi‑Fi skanı yoxdur.</p>
+      <button type="button" class="btn" id="checkBtn">Yoxla</button>
+      <pre id="checkOut" class="out">Nəticə burada…</pre>
+    </section>
+
+    <section class="card span-2">
+      <h2>💬 Wi‑Fi köməkçi</h2>
+      <div id="chat" class="chat"></div>
+      <form id="chatForm" class="row">
+        <input id="chatInput" placeholder="Məs: 2.4 yoxsa 5 GHz? Wi-Fi niyə zəifdir?" maxlength="2000" required />
+        <button class="btn" type="submit">Göndər</button>
+      </form>
+    </section>
+
+    <section class="card span-2">
+      <h2>🧭 Nəsillər</h2>
+      <ul class="gen">
+        {% for g in generations %}
+        <li><strong>{{ g.name }}</strong> — {{ g.idea }} <span class="muted">({{ g.bands | join(', ') }})</span></li>
+        {% endfor %}
+      </ul>
+      <h3>Etika</h3>
+      <ul>
+        {% for e in ethics %}
+        <li>{{ e }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>by <strong>Polad</strong> · trendylanep007@gmail.com</span>
+    <a href="/docs">API docs</a>
+    <a href="/api/health">health</a>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

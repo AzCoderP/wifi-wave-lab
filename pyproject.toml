@@ -1,0 +1,9 @@
+[project]
+name = "wifi-wave-lab"
+version = "1.0.0"
+description = "Ethical home Wi-Fi education lab and advisor"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

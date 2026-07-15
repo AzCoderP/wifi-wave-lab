@@ -1,0 +1,81 @@
+{
+  "bands": [
+    {
+      "name": "2.4 GHz",
+      "range_hint": "Daha uzağa gedir, divarlardan daha yaxşı keçir",
+      "speed_hint": "Adətən daha yavaş; IoT / ağıllı ev üçün uyğun",
+      "congestion": "yüksək",
+      "best_for": ["uzaq otaqlar", "ağıllı lampalar", "köhnə cihazlar"],
+      "channels_note": "Ev istifadəsində çox vaxt 1, 6, 11 üst-üstə düşməməyə çalışılır (20 MHz)."
+    },
+    {
+      "name": "5 GHz",
+      "range_hint": "Daha qısa məsafə, divar zəiflədir",
+      "speed_hint": "Daha yüksək sürət; video / gaming üçün yaxşı",
+      "congestion": "orta",
+      "best_for": ["yaxın otaq", "4K streaming", "video zəng"],
+      "channels_note": "Daha çox kanal; DFS kanalları bəzi ölkələrdə radar qaydalarına tabe ola bilər."
+    },
+    {
+      "name": "6 GHz (Wi-Fi 6E / 7)",
+      "range_hint": "Ən qısa məsafə; təmiz spektrum, az qonşu interferensiya",
+      "speed_hint": "Yüksək tutum və aşağı gecikmə potensialı",
+      "congestion": "aşağı (hələ az cihaz)",
+      "best_for": ["yeni telefon/laptop", "VR / yüksək bit-rate", "sıx mənzil"],
+      "channels_note": "Yalnız 6E/7 dəstəkləyən cihaz + router tələb edir; regional icazələr fərqlənir."
+    }
+  ],
+  "generations": [
+    {
+      "name": "Wi-Fi 5 (802.11ac)",
+      "bands": ["5 GHz (əsas)", "2.4 bəzən"],
+      "idea": "Köhnə amma hələ işlək; sıx cihazlı evlərdə zəif qalır."
+    },
+    {
+      "name": "Wi-Fi 6 (802.11ax)",
+      "bands": ["2.4 GHz", "5 GHz"],
+      "idea": "OFDMA / MU-MIMO ilə çox cihaz səmərəliliyi; modern default seçim."
+    },
+    {
+      "name": "Wi-Fi 6E",
+      "bands": ["2.4", "5", "6 GHz"],
+      "idea": "6 GHz 'təmiz yol' — sıx binalarda böyük fərq."
+    },
+    {
+      "name": "Wi-Fi 7 (802.11be)",
+      "bands": ["2.4", "5", "6 GHz"],
+      "idea": "Daha geniş kanal (320 MHz-ə qədər), 4096-QAM, Multi-Link Operation (MLO) ideyası."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wi-Fi niyə zəifdir?",
+      "a": "Məsafə, divar/metal, 2.4 GHz tıxac, köhnə router, routerin pis yeri (şkaf/döşəmə), çox cihaz və ya zəif ISP siqnalı. Əvvəl router yerini və bandı yoxla."
+    },
+    {
+      "q": "2.4 yoxsa 5 GHz?",
+      "a": "Uzaq / divarlı otaq → 2.4. Yaxın və sürət lazımdırsa → 5 (və ya 6E). Eyni SSID-də 'band steering' bəzən səhv seçim edə bilər — test et."
+    },
+    {
+      "q": "Kanalı necə seçim?",
+      "a": "Router admin panelində 2.4 üçün ideally 1/6/11. Qonşu şəbəkələri görmək üçün yalnız ÖZ şəbəkənə aid legal alətlər / router-in daxili scanner-i. Başqasının şəbəkəsinə icazəsiz müdaxilə etmə."
+    },
+    {
+      "q": "Mesh lazımdır?",
+      "a": "Böyük ev, çox mərtəbə, beton divar → bəli. Kiçik mənzil → yaxşı yerləşdirilmiş tək router çox vaxt kifayətdir."
+    },
+    {
+      "q": "Wi-Fi 7 almağa dəyər?",
+      "a": "Cihazların çoxu 6/6E-dirsə, təcili deyil. Yeni ekosistem + 6 GHz + MLO istəyirsənsə bax. Əksər evlər üçün yaxşı Wi-Fi 6 + düzgün yerləşdirmə daha böyük qazanc gətirir."
+    },
+    {
+      "q": "Təhlükəsizlik minimumu?",
+      "a": "WPA3 (və ya ən azı WPA2-AES), güclü parol, admin parolunu dəyiş, WPS-i söndür, firmware yenilə, qonaq şəbəkəsi istifadə et."
+    }
+  ],
+  "ethics": [
+    "Yalnız öz şəbəkəni və ya yazılı icazəli şəbəkəni test et.",
+    "Exploit, cracking, deauth, qanunsuz skan — bu layihənin məqsədi DEYİL.",
+    "Təhsil + ev Wi-Fi keyfiyyəti + etik best practice."
+  ]
+}
