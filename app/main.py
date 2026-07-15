@@ -47,10 +47,11 @@ class ChatIn(BaseModel):
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
+    # Starlette 0.37+: TemplateResponse(request, name, context)
     return templates.TemplateResponse(
+        request,
         "index.html",
         {
-            "request": request,
             "version": __version__,
             "bands": knowledge.bands,
             "generations": knowledge.generations,
