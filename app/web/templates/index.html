@@ -71,6 +71,56 @@
     </section>
 
     <section class="card span-2">
+      <h2>📡 Real Wi-Fi Analizi</h2>
+      <p class="muted">Ətrafdakı Wi-Fi şəbəkələrini skan edir, kanal tıxacını təhlil edir və tövsiyələr verir.</p>
+      <button type="button" class="btn" id="scanBtn">Skan et</button>
+      <pre id="scanOut" class="out">Nəticə burada…</pre>
+    </section>
+
+    <section class="card span-2">
+      <h2>🚀 İnternet Sürəti (Speedtest)</h2>
+      <p class="muted">Download/Upload sürətini və ping-i yoxlayır. Nəticələr tarixçədə saxlanılır.</p>
+      <button type="button" class="btn" id="speedtestBtn">Sürəti Yoxla</button>
+      <pre id="speedtestOut" class="out">Nəticə burada…</pre>
+      
+      <h3 style="margin-top: 1.5rem;">📊 Tarixçə</h3>
+      <button type="button" class="btn" id="historyBtn" style="margin-bottom: 0.5rem;">Tarixçəni Yüklə</button>
+      <pre id="historyOut" class="out">Tarixçə boşdur…</pre>
+    </section>
+
+    <section class="card span-2" style="grid-column: span 2;">
+      <h2>🗺️ İnteraktiv Mesh Planner</h2>
+      <p class="muted">Otaq planını çəkin, divarları əlavə edin və Wi-Fi signalının yayılmasını (heatmap) real vaxtda görün.</p>
+      
+      <div class="mesh-controls" style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn" id="addNodeBtn">➕ Node Əlavə Et</button>
+        <button type="button" class="btn" id="addWallBtn">🧱 Divar Əlavə Et</button>
+        <select id="wallMaterial" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+          <option value="drywall">Gipsokarton (3dB)</option>
+          <option value="brick" selected>Kərpic (6dB)</option>
+          <option value="concrete">Beton (12dB)</option>
+          <option value="glass">Şüşə (2dB)</option>
+          <option value="wood">Ağac (4dB)</option>
+        </select>
+        <button type="button" class="btn" id="calcHeatmapBtn" style="background: #10b981;">🔥 Heatmap Hesabla</button>
+        <button type="button" class="btn" id="clearMeshBtn" style="background: #ef4444;">🗑️ Təmizlə</button>
+      </div>
+      
+      <div id="meshCanvas" style="position: relative; width: 100%; max-width: 800px; height: 500px; border: 2px dashed #ccc; border-radius: 8px; background: #fafafa; overflow: hidden; margin: 0 auto;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #999; pointer-events: none;">
+          Planı çəkmək üçün düymələri istifadə edin
+        </div>
+      </div>
+      
+      <div id="meshInfo" style="margin-top: 10px; font-size: 14px; color: #666;">
+        Nodes: <span id="nodeCount">0</span> | Divarlar: <span id="wallCount">0</span>
+      </div>
+      
+      <h3 style="margin-top: 1.5rem;">📊 Heatmap Nəticəsi</h3>
+      <pre id="meshOut" class="out">Heatmap hələ hesablanmayıb…</pre>
+    </section>
+
+    <section class="card span-2">
       <h2>💬 Wi‑Fi köməkçi</h2>
       <div id="chat" class="chat"></div>
       <form id="chatForm" class="row">
@@ -103,3 +153,53 @@
   <script src="/static/app.js"></script>
 </body>
 </html>
+
+    <!-- Walktest Section - REAL WiFi Measurement -->
+    <section class="card span-2" id="walktestSection">
+      <h2>🚶‍♂️ Real Wi-Fi Walktest (Otaq Gəzintisi)</h2>
+      <p style="color: #666; margin-bottom: 1rem;">
+        <strong>TƏLİMAT:</strong> Bu bölmə SİZİN evinizdə REAL signal ölçmələri aparır.
+        Laptopu/telefonu götürün, otaqda gəzin və hər nöqtədə "📍 Ölç" düyməsinə klikləyin.
+        Sistem avtomatik olaraq həmin nöqtədəki Wi-Fi signal gücünü (RSSI) oxuyacaq.
+      </p>
+      
+      <div class="row" style="margin-bottom: 1rem;">
+        <button type="button" class="btn" id="startWalktestBtn" style="background: #10b981;">▶️ Yeni Walktest Başla</button>
+        <button type="button" class="btn" id="saveWalktestBtn" style="background: #f59e0b;" disabled>💾 Yadda Saxla</button>
+        <button type="button" class="btn" id="heatmapWalktestBtn" style="background: #8b5cf6;" disabled>🔥 Heatmap Göstər</button>
+        <button type="button" class="btn" id="historyWalktestBtn" style="background: #6b7280;">📜 Tarixçə</button>
+      </div>
+
+      <div id="walktestStatus" style="padding: 10px; background: #f3f4f6; border-radius: 6px; margin-bottom: 1rem;">
+        Status: <strong>Gözləyir...</strong> | Ölçmə sayı: <span id="walktestCount">0</span>
+      </div>
+
+      <div id="walktestCanvas" style="position: relative; width: 100%; max-width: 800px; height: 500px; border: 2px solid #3b82f6; border-radius: 8px; background: #ffffff; overflow: hidden; margin: 0 auto; cursor: crosshair;">
+        <div style="position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 4px; font-size: 12px;">
+          <strong>Kömək:</strong> Plan üzərində istənilən nöqtəyə klikləyin → "📍 Ölç" düyməsi görünəcək → Klikləyin → Real RSSI oxunacaq
+        </div>
+        <canvas id="walktestCanvasEl" width="800" height="500" style="display: block;"></canvas>
+      </div>
+
+      <div id="walktestMeasurements" style="margin-top: 1rem; max-height: 200px; overflow-y: auto; font-size: 13px;">
+        <h4>Ölçmələr:</h4>
+        <ul id="measurementList" style="list-style: none; padding: 0;"></ul>
+      </div>
+
+      <div id="walktestModal" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000;">
+        <h3 style="margin-top: 0;">📍 Bu Nöqtədə Ölçmə</h3>
+        <p>Koordinatlar: <strong id="modalCoords">X: 0, Y: 0</strong></p>
+        <div id="modalReading" style="padding: 10px; background: #f0f9ff; border-radius: 4px; margin: 10px 0;">
+          Oxunan signal: <strong id="modalRssi">...</strong>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="confirmMeasureBtn" style="background: #10b981;">✅ Təsdiqlə</button>
+          <button type="button" class="btn" id="cancelMeasureBtn" style="background: #ef4444;">❌ Ləğv et</button>
+        </div>
+      </div>
+
+      <div id="walktestOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;"></div>
+
+      <h3 style="margin-top: 1.5rem;">📊 Nəticələr</h3>
+      <pre id="walktestOut" class="out">Walktest hələ başlanmayıb…</pre>
+    </section>

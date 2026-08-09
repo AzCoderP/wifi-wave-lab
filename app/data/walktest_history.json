@@ -1,0 +1,29 @@
+[
+  {
+    "session_id": "20260809_123201",
+    "measurements": [
+      {
+        "x": 50.0,
+        "y": 50.0,
+        "rssi": -65,
+        "timestamp": "2026-08-09T12:32:16.491541",
+        "auto_detected": false
+      },
+      {
+        "x": 30.0,
+        "y": 40.0,
+        "rssi": -55,
+        "timestamp": "2026-08-09T12:32:30.254857",
+        "auto_detected": false
+      },
+      {
+        "x": 70.0,
+        "y": 60.0,
+        "rssi": -72,
+        "timestamp": "2026-08-09T12:32:30.278010",
+        "auto_detected": false
+      }
+    ],
+    "created_at": "2026-08-09T12:32:34.993181"
+  }
+]

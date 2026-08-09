@@ -1,0 +1,22 @@
+[
+  {
+    "success": true,
+    "download_mbps": 679.74,
+    "upload_mbps": 515.27,
+    "ping_ms": 2.888,
+    "server": "Singapore",
+    "isp": "Alibaba",
+    "timestamp": "2026-08-09T12:21:12.732508",
+    "elapsed_ms": 8360.8
+  },
+  {
+    "success": true,
+    "download_mbps": 721.14,
+    "upload_mbps": 485.81,
+    "ping_ms": 3.607,
+    "server": "Singapore",
+    "isp": "Alibaba",
+    "timestamp": "2026-08-09T12:21:29.212211",
+    "elapsed_ms": 7939.1
+  }
+]
