@@ -1,12 +1,45 @@
-.env
-.venv/
-venv/
+```
+# Dependencies
 __pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.idea/
-.vscode/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+.env.local
+*.env.*
+
+# Logs
 *.log
+
+# Coverage reports
+.coverage
+coverage/
+htmlcov/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# OS generated files
 .DS_Store
 Thumbs.db
+
+# Python specific
+*.egg-info/
+.Python
+*.so
+*.dylib
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+
+# Distribution / packaging
+dist/
+build/
+*.egg
+*.whl
+```
